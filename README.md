@@ -81,3 +81,10 @@ If you find an issue or have an idea for improving the project, please open a Gi
 ## License
 
 This project is distributed under the MIT License. See the `LICENSE` file for details.
+## Application Preview
+
+![OpenHospital Dashboard](dashboard.png)
+
+## Live Demo
+
+[Launch OpenHospital](https://dgbbfeb.github.io/OpenHospital/)
