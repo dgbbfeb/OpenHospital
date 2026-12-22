@@ -1,15 +1,18 @@
+```javascript
 // ==========================================
 // OPENHOSPITAL - ADVANCED SPACE CALCULATOR
 // ==========================================
 
 document.addEventListener("DOMContentLoaded", function () {
 
+    // HTML ELEMENTS
     const department = document.getElementById("department");
     const quantity = document.getElementById("quantity");
     const unitArea = document.getElementById("unitArea");
 
     const calculateBtn = document.getElementById("calculate");
     const resultTable = document.getElementById("resultTable");
+    const departmentSummary = document.getElementById("departmentSummary");
 
     const grandTotal = document.getElementById("grandTotal");
     const totalArea = document.getElementById("totalArea");
@@ -24,26 +27,33 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const bedsDisplay = document.getElementById("beds");
 
+    // Store calculations
     let calculations = [];
 
-    // Load hospital information
+    // LOAD HOSPITAL INFORMATION
     const savedProject = localStorage.getItem("openHospitalProject");
 
     if (savedProject) {
-        const project = JSON.parse(savedProject);
+        try {
+            const project = JSON.parse(savedProject);
 
-        bedsDisplay.textContent =
-            Number(project.beds).toLocaleString("en-IN");
+            if (bedsDisplay) {
+                bedsDisplay.textContent =
+                    Number(project.beds).toLocaleString("en-IN");
+            }
+        } catch (error) {
+            console.error("Unable to load hospital information:", error);
+        }
     }
 
-    // Format area values
+    // FORMAT AREA VALUES
     function formatArea(value) {
         return value.toLocaleString("en-IN", {
             maximumFractionDigits: 2
         });
     }
 
-    // Calculate departmental area
+    // CALCULATE DEPARTMENTAL AREA
     calculateBtn.addEventListener("click", function () {
 
         const units = Number(quantity.value);
@@ -77,7 +87,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-    // Update departmental schedule
+    // UPDATE DEPARTMENTAL SCHEDULE
     function updateSchedule() {
 
         resultTable.innerHTML = "";
@@ -116,11 +126,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
         totalArea.textContent = formatArea(netTotal);
 
+        // Update area calculations
         updateAreaSummary(netTotal);
+
+        // Update department-wise summary
+        updateDepartmentSummary();
 
     }
 
-    // Calculate net-to-gross area
+    // CALCULATE NET-TO-GROSS AREA
     function updateAreaSummary(netTotal) {
 
         const circulation = Number(circulationRate.value);
@@ -158,7 +172,54 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-    // Recalculate when percentages change
+    // GENERATE DEPARTMENT-WISE AREA SUMMARY
+    function updateDepartmentSummary() {
+
+        const summary = {};
+
+        calculations.forEach(function (item) {
+
+            if (!summary[item.name]) {
+
+                summary[item.name] = {
+                    quantity: 0,
+                    area: 0
+                };
+
+            }
+
+            summary[item.name].quantity += item.quantity;
+
+            summary[item.name].area += item.totalArea;
+
+        });
+
+        departmentSummary.innerHTML = "";
+
+        Object.entries(summary).forEach(function ([name, data]) {
+
+            const row = document.createElement("tr");
+
+            const departmentCell = document.createElement("td");
+            departmentCell.textContent = name;
+
+            const quantityCell = document.createElement("td");
+            quantityCell.textContent = data.quantity;
+
+            const areaCell = document.createElement("td");
+            areaCell.textContent = formatArea(data.area) + " m²";
+
+            row.appendChild(departmentCell);
+            row.appendChild(quantityCell);
+            row.appendChild(areaCell);
+
+            departmentSummary.appendChild(row);
+
+        });
+
+    }
+
+    // RECALCULATE WHEN CIRCULATION PERCENTAGE CHANGES
     circulationRate.addEventListener("input", function () {
 
         const netTotal = calculations.reduce(
@@ -169,6 +230,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
+    // RECALCULATE WHEN SERVICE PERCENTAGE CHANGES
     serviceRate.addEventListener("input", function () {
 
         const netTotal = calculations.reduce(
@@ -180,3 +242,4 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
+```
