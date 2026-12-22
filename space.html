@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Calculator | OpenHospital</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>OpenHospital<span>.</span></h2>
+        <p class="subtitle">HEALTHCARE PLANNING TOOLKIT</p>
+
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="setup.html">Hospital Setup</a>
+            <a class="active" href="space.html">Space Calculator</a>
+            <a href="#">Department Planner</a>
+            <a href="#">Adjacency Matrix</a>
+            <a href="#">Circulation</a>
+            <a href="#">Design Guidelines</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            OPEN SOURCE PROJECT<br>
+            VERSION 0.1.0
+        </div>
+    </aside>
+
+    <main>
+        <header>
+            <div>
+                <p class="eyebrow">PLANNING MODULE / 02</p>
+                <h1>Space Calculator</h1>
+                <p class="description">
+                    Calculate preliminary hospital departmental space requirements.
+                </p>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">AREA PLANNING WORKSPACE</p>
+                <h2>Calculate smarter. Plan better.</h2>
+                <p>Develop an initial area programme for your hospital.</p>
+            </div>
+        </section>
+
+        <section class="stats">
+            <article>
+                <span>01 / CAPACITY</span>
+                <h2 id="beds">--</h2>
+                <p>Total hospital beds</p>
+            </article>
+
+            <article>
+                <span>02 / DEPARTMENTS</span>
+                <h2>8</h2>
+                <p>Planning departments</p>
+            </article>
+
+            <article>
+                <span>03 / TOTAL AREA</span>
+                <h2 id="totalArea">--</h2>
+                <p>Calculated net area (m²)</p>
+            </article>
+        </section>
+
+        <section class="section-heading">
+            <div>
+                <p class="eyebrow">AREA PROGRAMMING</p>
+                <h2>Department-wise calculation</h2>
+            </div>
+        </section>
+
+        <section class="module-card">
+
+            <label>Department</label>
+            <select id="department">
+                <option value="OPD">Outpatient Department (OPD)</option>
+                <option value="Emergency">Emergency Department</option>
+                <option value="ICU">Intensive Care Unit (ICU)</option>
+                <option value="Ward">General Wards</option>
+                <option value="OT">Operation Theatre</option>
+                <option value="Radiology">Radiology</option>
+                <option value="Lab">Laboratory</option>
+                <option value="Admin">Administration</option>
+            </select>
+
+            <br><br>
+
+            <label>Number of Units / Beds / Rooms</label>
+            <input type="number" id="quantity" min="1" value="1">
+
+            <br><br>
+
+            <label>Area per Unit (m²)</label>
+            <input type="number" id="unitArea" min="1" value="10">
+
+            <br><br>
+
+            <button id="calculate">Calculate Area</button>
+
+        </section>
+
+        <section class="section-heading">
+            <div>
+                <p class="eyebrow">CALCULATION RESULTS</p>
+                <h2>Area Schedule</h2>
+            </div>
+        </section>
+
+        <section class="module-card">
+            <table width="100%">
+                <thead>
+                    <tr>
+    <th>Department</th>
+    <th>Quantity</th>
+    <th>Unit Area</th>
+    <th>Total Area</th>
+    <th>Edit</th>
+    <th>Delete</th>
+</tr>
+                </thead>
+                <tbody id="resultTable">
+                </tbody>
+            </table>
+
+            <h2 id="grandTotal">Total: 0 m²</h2>
+            <hr>
+
+<h3>Area Allowances</h3>
+
+<label>Circulation Allowance (%)</label>
+<input type="number" id="circulationRate" value="30" min="0">
+
+<br><br>
+
+<label>Service Allowance (%)</label>
+<input type="number" id="serviceRate" value="10" min="0">
+
+<br><br>
+
+<h3>Area Summary</h3>
+
+<p>Net Departmental Area:
+<strong id="netArea">0 m²</strong></p>
+
+<p>Circulation Area:
+<strong id="circulationArea">0 m²</strong></p>
+
+<p>Service Area:
+<strong id="serviceArea">0 m²</strong></p>
+
+<h2>Gross Built-up Area:
+<span id="grossArea">0 m²</span></h2>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+    <script src="space.js"></script>
+
+</body>
+</html>

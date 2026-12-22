@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hospital Setup | OpenHospital</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.setup-container { max-width: 1100px; }
+.setup-card {
+&#x20;   background: white;
+&#x20;   padding: 35px;
+&#x20;   border: 1px solid #e9ece8;
+&#x20;   border-radius: 9px;
+&#x20;   margin-top: 25px;
+}
+.form-grid {
+&#x20;   display: grid;
+&#x20;   grid-template-columns: 1fr 1fr;
+&#x20;   gap: 24px;
+&#x20;   margin-top: 25px;
+}
+.form-group {
+&#x20;   display: flex;
+&#x20;   flex-direction: column;
+&#x20;   gap: 9px;
+}
+.form-group label {
+&#x20;   font-size: 13px;
+&#x20;   font-weight: 600;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+&#x20;   padding: 13px;
+&#x20;   border: 1px solid #dce2dc;
+&#x20;   border-radius: 5px;
+&#x20;   font-family: inherit;
+&#x20;   font-size: 13px;
+&#x20;   width: 100%;
+}
+.form-group textarea {
+&#x20;   min-height: 100px;
+&#x20;   resize: vertical;
+}
+.full-width { grid-column: 1 / -1; }
+.back-link {
+&#x20;   display: inline-block;
+&#x20;   margin-bottom: 25px;
+&#x20;   color: #376b56;
+&#x20;   text-decoration: none;
+&#x20;   font-size: 13px;
+}
+.success-message {
+&#x20;   display: none;
+&#x20;   background: #dce9df;
+&#x20;   padding: 15px;
+&#x20;   margin-top: 20px;
+&#x20;   border-radius: 5px;
+&#x20;   color: #254b43;
+}
+@media(max-width:700px) {
+&#x20;   .form-grid { grid-template-columns: 1fr; }
+}
+</style>
+
+</head>
+
+<body>
+
+<aside class="sidebar">
+&#x20;   <h2>OpenHospital<span>.</span></h2>
+&#x20;   <p class="subtitle">HEALTHCARE PLANNING TOOLKIT</p>
+&#x20;   <nav>
+&#x20;       <a href="index.html">Dashboard</a>
+&#x20;       <a class="active" href="setup.html">Hospital Setup</a>
+&#x20;       <a href="#">Space Calculator</a>
+&#x20;       <a href="#">Department Planner</a>
+&#x20;       <a href="#">Adjacency Matrix</a>
+&#x20;       <a href="#">Circulation</a>
+&#x20;       <a href="#">Design Guidelines</a>
+&#x20;   </nav>
+&#x20;   <div class="sidebar-bottom">
+&#x20;       OPEN SOURCE PROJECT<br>
+&#x20;       VERSION 0.1.0
+&#x20;   </div>
+</aside>
+
+<main>
+<div class="setup-container">
+
+```
+<a href="index.html" class="back-link">← Back to Dashboard</a>
+
+<p class="eyebrow">PROJECT CONFIGURATION / 01</p>
+<h1>Hospital Setup</h1>
+<p class="description">Define the basic parameters of your healthcare project.</p>
+
+<div class="setup-card">
+    <p class="eyebrow">PROJECT INFORMATION</p>
+
+    <form id="hospitalForm">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Project Name *</label>
+                <input type="text" id="projectName" placeholder="e.g. Kozhikode Medical Centre" required>
+            </div>
+
+            <div class="form-group">
+                <label>Hospital Type *</label>
+                <select id="hospitalType" required>
+                    <option value="">Select type</option>
+                    <option>General Hospital</option>
+                    <option>Multispeciality Hospital</option>
+                    <option>Super Speciality Hospital</option>
+                    <option>Specialty Hospital</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Total Bed Capacity *</label>
+                <input type="number" id="bedCapacity" min="1" placeholder="e.g. 200" required>
+            </div>
+
+            <div class="form-group">
+                <label>Number of Floors *</label>
+                <input type="number" id="floors" min="1" placeholder="e.g. 6" required>
+            </div>
+
+            <div class="form-group">
+                <label>Site Area (m²) *</label>
+                <input type="number" id="siteArea" min="1" step="any" placeholder="e.g. 10000" required>
+            </div>
+
+            <div class="form-group">
+                <label>Project Location *</label>
+                <input type="text" id="location" placeholder="e.g. Kozhikode, Kerala" required>
+            </div>
+
+            <div class="form-group full-width">
+                <label>Project Description</label>
+                <textarea id="description" placeholder="Describe your hospital project..."></textarea>
+            </div>
+
+        </div>
+
+        <br>
+        <button type="submit">Create Hospital Project →</button>
+
+        <div class="success-message" id="successMessage">
+            Project saved successfully!
+        </div>
+
+    </form>
+</div>
+```
+
+</div> </main>
+
+<script> document.getElementById("hospitalForm").addEventListener("submit", function(event) {     event.preventDefault();      const project = {         name: document.getElementById("projectName").value.trim(),         type: document.getElementById("hospitalType").value,         beds: Number(document.getElementById("bedCapacity").value),         floors: Number(document.getElementById("floors").value),         siteArea: Number(document.getElementById("siteArea").value),         location: document.getElementById("location").value.trim(),         description: document.getElementById("description").value.trim()     };      localStorage.setItem("openHospitalProject", JSON.stringify(project));      document.getElementById("successMessage").style.display = "block"; }); </script>
+
+</body> </html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenHospital | Planning Toolkit</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>OpenHospital<span>.</span></h2>
+        <p class="subtitle">HEALTHCARE PLANNING TOOLKIT</p>
+
+        <nav>
+            <a class="active" href="index.html">Dashboard</a>
+            <a href="setup.html">Hospital Setup</a>
+            <a href="#">Space Calculator</a>
+            <a href="#">Department Planner</a>
+            <a href="#">Adjacency Matrix</a>
+            <a href="#">Circulation</a>
+            <a href="#">Design Guidelines</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            OPEN SOURCE PROJECT<br>
+            VERSION 0.1.0
+        </div>
+    </aside>
+
+    <main>
+        <header>
+            <div>
+                <p class="eyebrow">WORKSPACE / OVERVIEW</p>
+                <h1>Hospital Planning Dashboard</h1>
+                <p class="description">A smarter approach to healthcare architecture.</p>
+            </div>
+            <button id="newProject">+ New Project</button>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">OPENHOSPITAL WORKSPACE</p>
+                <h2 id="welcomeTitle">Design better healthcare spaces.</h2>
+                <p id="welcomeDescription">Plan, calculate and organise your next healthcare project.</p>
+            </div>
+            <div class="welcome-icon">✚</div>
+        </section>
+
+        <section class="stats">
+            <article>
+                <span>01 / CAPACITY</span>
+                <h2 id="bedCount">--</h2>
+                <p>Hospital beds</p>
+            </article>
+
+            <article>
+                <span>02 / DEPARTMENTS</span>
+                <h2 id="departmentCount">8</h2>
+                <p>Planning modules</p>
+            </article>
+
+            <article>
+                <span>03 / PROJECT AREA</span>
+                <h2 id="projectArea">--</h2>
+                <p>Site area (m²)</p>
+            </article>
+        </section>
+
+        <section class="section-heading">
+            <div>
+                <p class="eyebrow">PLANNING TOOLS</p>
+                <h2>Explore modules</h2>
+            </div>
+        </section>
+
+        <section class="modules">
+
+            <article class="module-card">
+                <span>01</span>
+                <h3>Hospital Setup</h3>
+                <p>Define hospital capacity, type and project parameters.</p>
+                <a href="setup.html">Explore →</a>
+            </article>
+
+            <article class="module-card">
+                <span>02</span>
+                <h3>Space Calculator</h3>
+                <p>Calculate preliminary departmental space requirements.</p>
+                <a href="#" data-module="Space Calculator">Explore →</a>
+            </article>
+
+            <article class="module-card">
+                <span>03</span>
+                <h3>Department Planner</h3>
+                <p>Organise departments and functional spaces.</p>
+                <a href="#" data-module="Department Planner">Explore →</a>
+            </article>
+
+            <article class="module-card">
+                <span>04</span>
+                <h3>Adjacency Matrix</h3>
+                <p>Study relationships between hospital departments.</p>
+                <a href="#" data-module="Adjacency Matrix">Explore →</a>
+            </article>
+
+            <article class="module-card">
+                <span>05</span>
+                <h3>Circulation Planner</h3>
+                <p>Explore patient, staff and service circulation.</p>
+                <a href="#" data-module="Circulation Planner">Explore →</a>
+            </article>
+
+            <article class="module-card">
+                <span>06</span>
+                <h3>Design Guidelines</h3>
+                <p>Access healthcare planning references and checklists.</p>
+                <a href="#" data-module="Design Guidelines">Explore →</a>
+            </article>
+
+        </section>
+
+        <footer>
+            OPENHOSPITAL © 2026 — BUILT FOR BETTER HEALTHCARE DESIGN
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const savedProject = localStorage.getItem("openHospitalProject");
+
+            if (savedProject) {
+
+                const project = JSON.parse(savedProject);
+
+                document.getElementById("bedCount").textContent =
+                    project.beds.toLocaleString("en-IN");
+
+                document.getElementById("projectArea").textContent =
+                    project.siteArea.toLocaleString("en-IN");
+
+                document.getElementById("welcomeTitle").textContent =
+                    project.name;
+
+                document.getElementById("welcomeDescription").textContent =
+                    project.type + " | " +
+                    project.location + " | " +
+                    project.floors + " floors";
+
+            }
+
+            const newProjectButton = document.getElementById("newProject");
+
+            if (newProjectButton) {
+                newProjectButton.addEventListener("click", function () {
+                    window.location.href = "setup.html";
+                });
+            }
+
+        });
+    </script>
+
+</body>
+</html>
